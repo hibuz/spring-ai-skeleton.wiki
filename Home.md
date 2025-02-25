@@ -2,6 +2,8 @@
 apply aspectjweaver
 
 ```
+-javaagent:./extlibs/aspectjweaver-1.9.22.1.jar
+
 implementation 'com.woozooha:adonistrack:2.1.1'
 developmentOnly 'org.aspectj:aspectjweaver:1.9.22.1'
 
@@ -36,6 +38,21 @@ ollama pull llama3.2:latest
 ```
 
 ## Memo
+
+### DeepSeek
+- 사건은 V3가 출시된 후 한 달도 지나지 않아 출시한 R1에서 발생했다. 해당 모델은 V3를 가져다가 엄청 긴 논리의 흐름이 잘 가공된 생각의 사슬(COT - Chain of Thought) 데이터들을 준비해서 강화학습을 시켰는데, AI에게 데이터를 학습시킴에 있어 일종의 기출문제 or 쪽집개 공부법을 채용한 것이다.
+
+- DeepSeek, DeepEP 오픈소스 공개 : 
+Mixture-of-Experts(MoE) 및 Expert Parallelism(EP)을 위한 고성능 통신 라이브러리
+GPU 기반 All-to-All 커널을 제공하여 MoE 디스패치 및 결합 연산을 고속으로 처리
+훈련 및 추론 프리필링(prefilling)
+* 여러 분야의 전문가들이 회의를 거치며 좋은 결과를 만들어 내듯이, 각 분야에 특화된 AI들을 결합하여 더 강력한 모델을 만드는 기법으로 모델의 용량을 키우지 않고도 성능을 향상시킬 수 있는 방법 중 하나다
+
+- 생각의 사슬(COT - Chain Of thought):  인간처럼 단계별로 추론하도록 유도하는 기술로 문제를 작은 단계로 나누어 해결함 으로써 AI의 문제 해결 능력을 향상시키며,
+사고 과정을 인간이 이해할 수 있도록 설명해 줌
+- 증류(Distllation) (지식)증류는 사전에 학습된 대규모 모델인 '교사 모델'이 학습한 것을 더 작은 '학생 모델'에 이전하는 것을 목표로 하는 머신러닝 기술로 딥러닝에서 모델 압축 및 지식 전달의 한 형태로 특히 대규모 심층 신경망에 사용된다.
+지식증류는 굉장히 널리 쓰이는기법(특히 연구)으로, 작년에는 구글에서 오픈AI 데이터를 그렇게 가져가서 학습했다는 내부고발이 나왔으나 공식적으로 부인
+후발주자들이 이걸 디스틸 기법으로 증류해 시간과 비용을 줄이고 있는건 공공연한 사실
 
 - ChatGPT 시스템 프롬프트 : https://news.hada.io/topic?id=13379
 
